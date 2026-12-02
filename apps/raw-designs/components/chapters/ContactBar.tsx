@@ -5,6 +5,9 @@ import { submitContact, type ContactState } from "@/lib/actions";
 
 const initialState: ContactState = { status: "idle" };
 
+// The GitHub Pages preview has no server to send the form to (see lib/actions.preview.ts).
+const preview = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1";
+
 // "Three-cell bar": the contact form as one bar of filled cells (email, message, send).
 // Uses the contact server action in lib/actions.ts, which still only validates and logs.
 const cell =
@@ -30,13 +33,14 @@ export function ContactBar() {
         </label>
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || preview}
           className="wordmark h-[60px] bg-cream text-2xl text-coal transition-colors hover:bg-mustard disabled:opacity-60 md:h-24"
         >
           {pending ? "Sending…" : "Send"}
         </button>
       </div>
-      {state.error && <p className="mt-3 text-[16px] font-semibold text-mustard">{state.error}</p>}
+      {preview && <p className="mt-3 text-[16px] font-semibold text-mustard">Forms are off in this preview.</p>}
+      {state.error && !preview && <p className="mt-3 text-[16px] font-semibold text-mustard">{state.error}</p>}
       <div className="mt-3 grid gap-1 text-[14px] md:grid-cols-3 md:gap-2">
         <p>We only use your email to reply.</p>
         <p className="hidden md:block" />

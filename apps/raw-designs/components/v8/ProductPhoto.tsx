@@ -6,7 +6,7 @@ import { productImage } from "@/content/catalog";
 // box: callers' `sizes` must describe that drawn width, not the box width, or the browser picks a file too small. Per-picture framing lives here: desk1.png carries another brand's mark in
 // its bottom-right corner, so it is framed to keep that corner out of view until a clean picture replaces it.
 const framing: Record<string, string> = {
-  "desk1.png": "object-[25%_35%] scale-[1.14] origin-[0%_0%]",
+  "desk1.webp": "object-[25%_35%] scale-[1.14] origin-[0%_0%]",
 };
 
 export function ProductPhoto({

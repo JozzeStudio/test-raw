@@ -6,6 +6,7 @@ import { LayeredChair } from "@/components/chapters/LayeredChair";
 import { Reveal } from "@/components/chapters/Reveal";
 import { formatPrice, getProduct, products } from "@/content/catalog";
 import type { Dictionary } from "@/content/i18n";
+import { asset } from "@/lib/asset";
 import { getDictionary } from "@/lib/locale";
 
 // Homepage (v7): "Colour chapters", dealt by tasteskill with the brand palette and faces kept.
@@ -193,10 +194,10 @@ function HowItWorks({ t }: { t: HomeText }) {
                 loop
                 playsInline
                 preload="metadata"
-                poster="/media/chapters/print-timelapse-poster.jpg"
+                poster={asset("/media/chapters/print-timelapse-poster.jpg")}
                 aria-hidden
               >
-                <source src="/media/chapters/print-timelapse.webm" type="video/webm" />
+                <source src={asset("/media/chapters/print-timelapse.webm")} type="video/webm" />
               </video>
             </div>
           </div>

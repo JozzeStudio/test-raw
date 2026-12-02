@@ -22,7 +22,9 @@ function href(section?: string, type?: string) {
 }
 
 export default async function V8Shop({ searchParams }: PageProps<"/v8/shop">) {
-  const params = await searchParams;
+  // The GitHub Pages preview is static, so it can't read ?section= or ?type=: it always shows everything.
+  const params: Record<string, string | string[] | undefined> =
+    process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1" ? {} : await searchParams;
   const current = typeof params.section === "string" ? getCollection(params.section) : undefined;
   const inSection = current ? products.filter((p) => p.collection === current.slug) : products;
   const types = productTypes.filter((t) => inSection.some((p) => p.type === t));
