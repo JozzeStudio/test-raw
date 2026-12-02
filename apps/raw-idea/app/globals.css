@@ -1,0 +1,578 @@
+@import "tailwindcss";
+@source "../../../packages/ui";
+
+/* RAW Idea brand tokens.
+   Colours from the logo and the inspiration board: cool workshop greys, one near-black ink,
+   and the logo's lime as the only accent. Kraal for headlines, Manrope for text. */
+:root {
+  --raw-bg: #e2e1df; /* the studio grey of the hero photograph, so the arm stands on the page itself */
+  --raw-ground: #d3d3d0; /* a step darker */
+  --raw-surface: #f3f3f1; /* lightest panel */
+  --raw-fg: #0c0c0c; /* ink, from the logo tile */
+  --raw-muted: #4c535a;
+  --raw-line: #b9c0c8;
+  --raw-accent: #d8f161; /* logo lime */
+  --raw-accent-fg: #0c0c0c;
+  --raw-font: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --raw-font-display: var(--font-kraal), var(--font-manrope), sans-serif;
+
+  --radius: 24px;
+
+  /* Five type steps, no more. Kraal is wide, so the steps sit a little lower than usual. */
+  --step-display: clamp(2.5rem, 5.4vw, 5.75rem);
+  --step-title: clamp(2rem, 3.8vw, 3.75rem);
+  --step-sub: clamp(1.25rem, 1.8vw, 1.75rem);
+  --step-body: 1.125rem;
+  --step-small: 1rem;
+
+  /* One pair of page margins. */
+  --gutter: clamp(16px, 2.4vw, 32px);
+
+  /* Shared @raw/ui surfaces */
+  --raw-park-bg: #0c0c0c;
+  --raw-park-fg: #e2e1df;
+  --raw-park-border: #0c0c0c; /* same as the bar: no divider lines */
+  --raw-footer-bg: #d8f161; /* lime: the contact footer follows the black closing section */
+  --raw-footer-fg: #0c0c0c;
+}
+
+@theme inline {
+  --color-bg: var(--raw-bg);
+  --color-ground: var(--raw-ground);
+  --color-fg: var(--raw-fg);
+  --color-muted: var(--raw-muted);
+  --color-line: var(--raw-line);
+  --color-surface: var(--raw-surface);
+  --color-accent: var(--raw-accent);
+  --color-accent-fg: var(--raw-accent-fg);
+  --font-sans: var(--raw-font);
+  --font-display: var(--raw-font-display);
+  --text-display: var(--step-display);
+  --text-title: var(--step-title);
+  --text-sub: var(--step-sub);
+  --text-body: var(--step-body);
+  --text-small: var(--step-small);
+  --spacing-gutter: var(--gutter);
+  --radius-card: var(--radius);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--raw-bg);
+    color: var(--raw-fg);
+    font-family: var(--raw-font);
+    font-size: var(--step-body);
+    line-height: 1.55;
+  }
+
+  /* Kraal has one weight: never let the browser fake a bold. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--raw-font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--raw-fg);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--raw-accent);
+    color: var(--raw-fg);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* The page frame: one pair of margins everywhere. */
+  .frame {
+    margin-inline: auto;
+    max-width: 1440px;
+    padding-inline: var(--gutter);
+  }
+
+  /* Small labels in Kraal capitals, the spec-sheet voice. */
+  .label {
+    font-family: var(--raw-font-display);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-synthesis: none;
+  }
+
+  /* Lime highlight box, as on a spec sheet. */
+  .mark {
+    background: var(--raw-accent);
+    color: var(--raw-accent-fg);
+    padding: 0 0.14em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Found photographs are toned to the workshop grey, so lime stays the only colour. */
+  .photo-tone {
+    filter: grayscale(1) contrast(1.06) brightness(1.03);
+  }
+
+  /* Double rule: a heavy line and a fine one, in the current colour. */
+  .layers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .layers > span {
+    display: block;
+    height: 2px;
+    background: currentColor;
+  }
+  .layers > span:first-child {
+    height: 5px;
+  }
+  .layers > span:nth-child(n + 3) {
+    display: none;
+  }
+
+  /* Rounded card. (Kept under its old name; every slip is now a card.) */
+  .slip-cut {
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  /* A dashed tear line between parts of a card. */
+  .perforation {
+    border-top: 2px dashed var(--raw-line);
+    margin-inline: 24px;
+  }
+
+  /* Dot leader between what happens and what it takes. */
+  .leader {
+    flex: 1;
+    min-width: 24px;
+    margin-inline: 10px;
+    align-self: baseline;
+    border-bottom: 3px dotted currentColor;
+    opacity: 0.35;
+  }
+
+  /* Crosshair mark from the spec-sheet references. */
+  .plus {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+  }
+  .plus::before,
+  .plus::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+  .plus::before {
+    left: 8px;
+    top: 0;
+    width: 2px;
+    height: 18px;
+  }
+  .plus::after {
+    top: 8px;
+    left: 0;
+    width: 18px;
+    height: 2px;
+  }
+
+  /* Buttons: pills. An arrow dot leads the label. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75em;
+    min-height: 56px;
+    white-space: nowrap;
+    padding: 0 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition:
+      transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .btn:has(.btn-dot) {
+    padding-left: 6px;
+  }
+  .btn-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--raw-accent);
+    color: var(--raw-fg);
+    font-size: 1.125rem;
+    line-height: 1;
+    transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:hover .btn-dot {
+    transform: rotate(-45deg);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-primary,
+  .btn-ink {
+    background: var(--raw-fg);
+    color: var(--raw-surface);
+  }
+  .btn-primary:hover,
+  .btn-ink:hover {
+    background: #262a2e;
+  }
+  .btn-paper {
+    background: var(--raw-accent);
+    color: var(--raw-fg);
+  }
+  .btn-paper .btn-dot {
+    background: var(--raw-fg);
+    color: var(--raw-accent);
+  }
+  .btn-paper:hover {
+    background: #e4f78a;
+  }
+
+  /* The big lime circle with an arrow. */
+  .orb {
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--raw-accent);
+    color: var(--raw-fg);
+    transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .orb:hover {
+    transform: scale(1.05) rotate(-8deg);
+  }
+
+  /* Corner brackets around a detail, as on a technical drawing. */
+  .bracket-box {
+    position: absolute;
+    --c: 14px;
+  }
+  .bracket-box > i {
+    position: absolute;
+    width: var(--c);
+    height: var(--c);
+    border-color: currentColor;
+    border-style: solid;
+    border-width: 0;
+  }
+  .bracket-box > i:nth-child(1) {
+    top: 0;
+    left: 0;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+  .bracket-box > i:nth-child(2) {
+    top: 0;
+    right: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+  }
+  .bracket-box > i:nth-child(3) {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+  }
+  .bracket-box > i:nth-child(4) {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+
+  /* A barcode drawn from bars, for the playful tags. */
+  .barcode {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    height: 28px;
+  }
+  .barcode > span {
+    background: currentColor;
+  }
+
+  /* Frosted glass: the parts index floats over the colour behind it. */
+  .glass {
+    background: rgb(255 255 255 / 0.3);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      0 14px 34px rgb(12 12 12 / 0.1); /* taste-skill-ignore: glass floats */
+  }
+
+  .link-arrow {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .link-arrow:hover {
+    text-decoration-color: var(--raw-accent);
+  }
+}
+
+/* Entrances: content is visible without script; with script it rises in once. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Masked words: the word wipes in, then a lime highlighter runs under it. */
+.mask-word {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.mask-word::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.12em;
+  right: -0.12em;
+  bottom: 0.02em;
+  height: 0.48em;
+  background: var(--raw-accent);
+  transform-origin: left center;
+}
+/* On a dark field the highlighter fills the whole word and the letters turn to ink as it runs under them. */
+.mask-word-ink {
+  color: var(--raw-fg);
+}
+.mask-word-ink::before {
+  top: 0.04em;
+  bottom: -0.02em;
+  height: auto;
+}
+.js [data-reveal] .mask-word-ink {
+  color: var(--raw-surface);
+  transition:
+    clip-path 900ms cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i, 0) * 120ms),
+    color 300ms ease calc(var(--i, 0) * 120ms + 750ms);
+}
+.js [data-reveal][data-in] .mask-word-ink {
+  color: var(--raw-fg);
+}
+.js [data-reveal] .mask-word {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.js [data-reveal][data-in] .mask-word {
+  clip-path: inset(0 -0.2em 0 0);
+}
+.js [data-reveal] .mask-word::before {
+  transform: scaleX(0);
+  transition: transform 700ms cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 120ms + 500ms);
+}
+.js [data-reveal][data-in] .mask-word::before {
+  transform: scaleX(1);
+}
+
+/* Layers: the industries list is laid down row by row as it scrolls in.
+   --r runs 0 to 1 per row (set by SpineIndex). Each row slides down out of the one above
+   and is uncovered from the top, like a printer laying a layer. Without script --r stays 1. */
+.layer {
+  --r: 1;
+}
+.js .layer {
+  --r: 0;
+}
+.layer-inner {
+  opacity: calc(0.15 + var(--r) * 0.85);
+  transform: translate(calc((1 - var(--r)) * var(--split, 0%)), calc((1 - var(--r)) * -85%));
+  clip-path: inset(0 0 calc((1 - var(--r)) * 100%) 0 round 28px);
+}
+/* The words wait until the layer has nearly landed, so moving layers never show overlapping text. */
+.layer-inner > button {
+  opacity: clamp(0, calc((var(--r) - 0.8) * 5), 1);
+}
+.layer[data-done] .layer-inner > button {
+  opacity: 1;
+}
+/* Once a layer has landed it drops the clip and the transform, so its glass edge renders crisp. */
+.layer[data-done] .layer-inner {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+/* From the split on, each half starts in the middle and slides out to its own column as it lands. */
+@media (min-width: 1024px) {
+  .layer-left {
+    --split: 52%;
+  }
+  .layer-right {
+    --split: -52%;
+  }
+}
+
+/* Slow float for the circles that sit between sections. */
+@keyframes float {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+.float {
+  animation: float 5s ease-in-out infinite alternate;
+}
+
+/* Slow turn for the ring of text on the "Start your own" circle. */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin 18s linear infinite;
+}
+
+/* Slow drift on still photographs. */
+@keyframes drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+.drift {
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+/* The cursor ball (components/CursorBall.tsx). */
+html.has-cursor-ball,
+html.has-cursor-ball * {
+  cursor: none;
+}
+html.has-cursor-ball :is(input:not([type="radio"], [type="checkbox"], [type="file"]), textarea) {
+  cursor: text;
+}
+html.has-cursor-ball select {
+  cursor: pointer;
+}
+html.cursor-ball-paused,
+html.cursor-ball-paused * {
+  cursor: auto;
+}
+html:not(.has-cursor-ball) .cursor-ball,
+html.cursor-ball-paused .cursor-ball {
+  display: none;
+}
+.cursor-ball {
+  transition: opacity 200ms ease;
+}
+.cursor-ball > span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 999px;
+  background: rgb(216 241 97 / 0.45); /* the lime, see-through */
+  border: 2px solid var(--raw-accent);
+  box-shadow: 0 0 0 1px rgb(12 12 12 / 0.55); /* taste-skill-ignore: the cursor edge */
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cursor-ball[data-over="action"] > span {
+  transform: scale(1.8);
+}
+
+/* The quote dialog. */
+dialog.quote-dialog {
+  max-width: min(960px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100svh - 2 * var(--gutter));
+  width: 100%;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--raw-surface);
+  color: var(--raw-fg);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35); /* taste-skill-ignore: a real dialog floats */
+}
+dialog.quote-dialog::backdrop {
+  background: rgb(12 12 12 / 0.72);
+}
+dialog.quote-dialog[open] {
+  animation: dialog-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .drift,
+  .float,
+  .spin-slow,
+  dialog.quote-dialog[open] {
+    animation: none;
+  }
+  .js [data-reveal] .mask-word,
+  .js [data-reveal] .mask-word::before {
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+  .js .layer {
+    --r: 1;
+  }
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .btn:hover .btn-dot,
+  .orb:hover {
+    transform: none;
+  }
+}

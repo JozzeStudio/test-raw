@@ -1,0 +1,246 @@
+/*
+  v8 preview: product-centric tech. Light grey ground, wide black Opbouw type, one neon green accent.
+  Story: the idea is human, the machine prints it. Scoped to .v8; the live site is still v7.
+*/
+
+.v8 {
+  --v8-bg: #ececea;
+  --v8-surface: #f7f7f5;
+  --v8-line: #d9d9d5;
+  --v8-ink: #111111;
+  --v8-mid: #5f5f5c;
+  --v8-neon: #39ff14;
+  --v8-dark: #111111;
+  /* The type pair: Opbouw (the brand face) for display, Manrope for everything read at length.
+     To go back to the earlier Archivo look, point both at var(--font-archivo). */
+  --v8-display-font: var(--font-opbouw);
+  --v8-body-font: var(--font-manrope);
+  background: var(--v8-bg);
+  color: var(--v8-ink);
+  font-family: var(--v8-body-font), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 100%;
+}
+
+/* While the preview is open: hide the v7 header (the preview has its own) and turn the shared park bar
+   and footer to the v8 colours. Removed when v8 replaces the live layout. */
+body:has(.v8) .v7-site-header {
+  display: none;
+}
+body:has(.v8) {
+  /* the RAW World menu panel (and the footer) take these colours */
+  --raw-park-bg: #0b0b0b;
+  --raw-park-fg: #f4f4f2;
+  --raw-park-border: #0b0b0b;
+  --raw-footer-bg: #111111;
+  --raw-footer-fg: #ececea;
+  background: #ececea;
+}
+
+/* Headlines: Opbouw Bold, as the usage guide sets it (line height about 1.05, no extra spacing, never
+   squeezed). Opbouw is wide, so headline sizes are kept small and lines short. Characters it doesn't
+   have yet (& @ © →) fall back to Manrope. */
+.v8-display {
+  font-family: var(--v8-display-font), var(--v8-body-font), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+/* The Layered set (ss01): one short line per page, and only where it is set at 60px or larger. */
+@media (min-width: 1100px) {
+  .v8-layered {
+    font-feature-settings: "ss01" 1;
+  }
+}
+/* Navigation, buttons, filters and product names: Opbouw too (Regular for navigation, Bold for actions). */
+.v8-ui {
+  font-family: var(--v8-display-font), var(--v8-body-font), sans-serif;
+}
+
+/* ---------- Opener: the logo behind the machine (STANQ reference) ---------- */
+
+/* Small capitals with a short rule under them, top-left and bottom-right: Opbouw Bold caps label. */
+.v8-caption {
+  font-family: var(--v8-display-font), var(--v8-body-font), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* The studio backdrop of the home photo, for openers that stand a cut-out or a drawing on it:
+   dark wall, a soft horizon, light floor. */
+.v8-studio {
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgb(255 255 255 / 0.35), transparent 60%),
+    linear-gradient(180deg, #2b2b2b 0%, #4a4a4a 42%, #8d8d8b 60%, #d4d4d1 72%, #e4e4e1 100%);
+}
+/* Cut-outs from colour photos turned to the black-and-white of the home photo. */
+.v8-mono {
+  filter: grayscale(1) contrast(1.08);
+}
+/* Layer shift (misprints): the top of the picture slides sideways above the seam. */
+.v8-shift__base {
+  clip-path: inset(var(--at) 0 0 0);
+}
+.v8-shift__top {
+  clip-path: inset(0 0 calc(100% - var(--at)) 0);
+  transform: translateX(var(--shift));
+}
+
+/* The logo rises out of a mask on load. */
+.v8-opener__mask {
+  overflow: hidden;
+}
+.v8-opener__mask > * {
+  display: inline-block;
+  animation: v8-rise 1100ms cubic-bezier(0.2, 0.7, 0.1, 1) 150ms both;
+}
+@keyframes v8-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* ---------- Hero: the hand reaches down, the machine reaches up ---------- */
+
+.v8-hero__hand,
+.v8-hero__robot,
+.v8-hero__logo,
+.v8-hero__spark {
+  position: absolute;
+  will-change: transform, opacity;
+}
+.v8-hero__spark {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 9999px;
+  background: var(--v8-neon);
+  box-shadow:
+    0 0 24px 10px rgb(57 255 20 / 0.55),
+    0 0 80px 30px rgb(57 255 20 / 0.25);
+}
+
+/* ---------- Outside the box: tiles that lift toward the cursor ---------- */
+
+.v8-tile {
+  --lift: 0;
+  transform: translateY(calc(var(--lift) * -16px)) scale(calc(1 + var(--lift) * 0.035));
+  box-shadow:
+    0 calc(var(--lift) * 28px) calc(var(--lift) * 40px) rgb(0 0 0 / calc(var(--lift) * 0.18)),
+    0 0 0 calc(var(--lift) * 2px) rgb(57 255 20 / calc(var(--lift) * 0.9));
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out;
+  z-index: calc(1 + var(--lift) * 10);
+}
+
+/* ---------- Catalog roulette: a brushed aluminium drum ---------- */
+
+.v8-drum {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* A face is one narrow strip of the cylinder: an even brushed-metal base with no bands of its own, so the
+   strips join smoothly. The roundness comes from light set per face by Roulette.tsx: shade from its top
+   edge (--dt) to its bottom edge (--db), and the highlight at the front (--gt, --gm, --gb). */
+.v8-face {
+  --dt: 0;
+  --db: 0;
+  --gt: 0;
+  --gm: 0;
+  --gb: 0;
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, rgb(0 0 0 / 0.03) 1px 3px),
+    #dfe1e2;
+  color: #161616;
+}
+/* Faces overlap by a pixel so no light seam shows between them. */
+.v8-drum > .v8-face {
+  inset: -1px 0;
+}
+.v8-face::before,
+.v8-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.v8-face::before {
+  background: linear-gradient(180deg, rgb(255 255 255 / var(--gt)), rgb(255 255 255 / var(--gm)), rgb(255 255 255 / var(--gb)));
+}
+.v8-face::after {
+  background: linear-gradient(180deg, rgb(11 11 11 / var(--dt)), rgb(11 11 11 / var(--db)));
+  z-index: 20;
+}
+.v8-face:hover::after,
+.v8-face:focus-visible::after {
+  box-shadow: inset 0 0 0 3px var(--v8-neon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v8-tile {
+    transition: none;
+  }
+  .v8-opener__mask > * {
+    animation: none;
+  }
+}
+
+/* ---------- The mouse pointer: a 4 mm dot that flips colours (components/v8/Cursor.tsx) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  /* Hide the system cursor on the whole page while the preview is open (park bar and footer included). */
+  body:has(.v8),
+  body:has(.v8) * {
+    cursor: none !important;
+  }
+}
+.v8-cursor-dot,
+.v8-cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+  will-change: transform;
+}
+/* White under "difference": black on the light page, the colours flipped over anything else. */
+.v8-cursor-dot {
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  background: #fff;
+  mix-blend-mode: difference;
+  z-index: 10000;
+}
+/* The grey backlight around it: a soft ring that starts at the dot's edge, so the dot itself stays true black. */
+.v8-cursor-glow {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  background: radial-gradient(circle, transparent 0 7px, rgb(130 130 128 / 0.5) 7.5px, rgb(130 130 128 / 0.18) 12px, transparent 19px);
+  z-index: 9999;
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .v8-cursor-dot,
+  .v8-cursor-glow {
+    display: none;
+  }
+}
+
+/* ---------- About: the how-it's-made accordion (mechanics in chapters.css) in the v8 type ---------- */
+
+.v8-acc .ch-acc__sliver span {
+  font-family: var(--v8-display-font), var(--v8-body-font), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+.v8-acc .ch-acc__panel:has(input:focus-visible) {
+  outline: 3px solid var(--v8-neon);
+}

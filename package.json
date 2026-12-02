@@ -1,0 +1,17 @@
+{
+  "name": "raw",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:idea & npm run dev:tanaruz & npm run dev:designs & wait",
+    "dev:idea": "npm run dev -w apps/raw-idea",
+    "dev:tanaruz": "npm run dev -w apps/tanaruz",
+    "dev:designs": "npm run dev -w apps/raw-designs",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

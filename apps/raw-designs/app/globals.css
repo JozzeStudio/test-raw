@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@source "../../../packages/ui";
+
+/*
+  v6: retro posters. After "retro style 2/3" in inspiration/ (Syrupy):
+  solid primary colour posters in straight rows and columns, coal gutters, soft heavy sans + warm serif.
+  Earlier directions live in /snapshots. Placeholder tokens until the real palette lands in public/media/brand.
+*/
+:root {
+  --raw-cream: #f1e8d4;
+  --raw-coal: #1a1210;
+  --raw-red: #c8402a;
+  --raw-green: #24603a;
+  --raw-blue: #2a4ea6;
+  --raw-mustard: #eeac36;
+
+  --raw-bg: var(--raw-coal);
+  --raw-fg: var(--raw-cream);
+  /* Text face: Bricolage at normal width (the wordmark uses the same family condensed). */
+  --raw-font: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shared @raw/ui surfaces */
+  --raw-park-bg: #0d0908;
+  --raw-park-fg: var(--raw-cream);
+  --raw-park-border: #2a201d;
+  --raw-footer-bg: var(--raw-coal);
+  --raw-footer-fg: var(--raw-cream);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@theme inline {
+  --color-cream: var(--raw-cream);
+  --color-coal: var(--raw-coal);
+  --color-red: var(--raw-red);
+  --color-green: var(--raw-green);
+  --color-blue: var(--raw-blue);
+  --color-mustard: var(--raw-mustard);
+  --font-sans: var(--raw-font);
+  --font-display: var(--font-bricolage), "Arial Black", sans-serif;
+  --font-giant: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--raw-coal);
+  color: var(--raw-cream);
+  font-family: var(--raw-font);
+}
+
+/* Printed-poster grain over a solid colour. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  mix-blend-mode: multiply;
+}
+
+/* The chunky soft wordmark face. */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+/* Giant compressed display type that spans the page (retro4). */
+.giant {
+  font-family: var(--font-giant);
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+}
+
+/* Looping text strip across the top of the hero. */
+.ticker {
+  animation: ticker 28s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+}
+
+/* Scroll cue under the hero: the line draws downward, then fades, on a loop. */
+.scroll-cue {
+  transform-origin: top;
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    animation: none;
+  }
+}
