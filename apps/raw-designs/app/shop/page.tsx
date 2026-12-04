@@ -1,148 +1,112 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { InvertedClose } from "@/components/chapters/InvertedClose";
-import { LayeredObject } from "@/components/chapters/LayeredObject";
-import { Plate } from "@/components/chapters/Plate";
-import { Reveal } from "@/components/chapters/Reveal";
-import { SpineDeck, type DeckCard } from "@/components/chapters/SpineDeck";
-import { collections, formatPrice, getProduct, products } from "@/content/catalog";
-import { sectionText } from "@/content/i18n";
-import { getDictionary } from "@/lib/locale";
+import { Arrow, Band, PageOpener, SectionHead } from "@/components/v8/parts";
+import { ProductCard } from "@/components/v8/ProductCard";
+import { ProductPhoto } from "@/components/v8/ProductPhoto";
+import { collections, formatPrice, getCollection, getProduct, products, productTypes } from "@/content/catalog";
 
-export const metadata: Metadata = {
-  title: "Catalog",
-  description: "Every RAW Designs object: furniture and decoration, printed layer by layer.",
-};
+// v8 catalog, after the STANQ reference: the opener (a product photo full-bleed), the black strip of the three
+// sections, then every product as a card with its price and a black plus. ?section= and ?type= filter the cards.
 
-// Catalog (v7 colour chapters): folder-stack hero → one object on a plate → every object as a deck
-// of cards that fold into spines → the idea again, inverted.
+export const metadata: Metadata = { title: "Catalog" };
 
-const fill = (text: string, values: Record<string, string | number>) =>
-  text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
+// The picture that stands for each section on the strip.
+const sectionPick: Record<string, string> = { interior: "flame-chair", decoration: "spiral-vase", office: "hush-pod" };
 
-// Each section keeps its colour everywhere: Interior red, Decoration green, Office blue.
-const stock = {
-  // Interior cards use a deeper red: small text can't reach 4.5:1 on the brand red.
-  interior: { field: "bg-[#a93522] text-cream", tab: "bg-red text-coal", art: "#f1e8d4" },
-  decoration: { field: "bg-green text-cream", tab: "bg-green text-cream", art: "#f1e8d4" },
-  office: { field: "bg-blue text-cream", tab: "bg-blue text-cream", art: "#f1e8d4" },
-} as const;
-type SectionSlug = keyof typeof stock;
-
-export default async function ShopPage() {
-  const { dict } = await getDictionary();
-  const t = dict.catalogPage;
-  const featured = getProduct("flame-chair")!;
-
-  // Back to front: Office, Decoration, Interior, then the open "All" folder in front.
-  const folders = [...collections].reverse().map((c, i) => ({
-    href: `/collections/${c.slug}`,
-    label: sectionText(dict, c.slug).name,
-    className: stock[c.slug as SectionSlug].tab,
-    tabLeft: ["62%", "34%", "6%"][i],
-  }));
-
-  const cards: DeckCard[] = products.map((p) => {
-    const s = stock[p.collection as SectionSlug];
-    return {
-      key: p.slug,
-      href: `/shop/${p.slug}`,
-      title: p.name,
-      text: p.blurb,
-      price: formatPrice(p.price),
-      cta: t.seeIt,
-      className: s.field,
-      art: <LayeredObject kind={p.kind} id={`deck-${p.slug}`} color={s.art} className="w-full" />,
-    };
-  });
-
-  return (
-    <div className="chapters">
-      <Reveal />
-
-      {/* 1. Hero: tabbed folder stack */}
-      <section className="relative h-[calc(100svh-97px)] min-h-[620px] overflow-hidden bg-coal text-cream">
-        <div className="relative z-10 px-4 pt-[9svh] text-center md:pt-[7svh]">
-          <h1 className="giant text-[17vw] leading-[0.85] md:text-[clamp(96px,10vw,160px)]">{dict.table.catalog}</h1>
-          <p className="mx-auto mt-4 max-w-[46ch] text-balance font-serif text-[17px] leading-snug md:text-[20px]">{dict.table.lead}</p>
-        </div>
-
-        {folders.map((f, i) => (
-          <Link
-            key={f.href}
-            href={f.href}
-            className={`ch-folder group top-[calc(48svh+var(--o))] md:top-[calc(51%+var(--o))] ${f.className}`}
-            style={{ "--o": `${i * 60}px`, "--i": i } as CSSProperties}
-          >
-            <span className={`ch-folder__tab ${f.className} transition-transform duration-200 group-hover:-translate-y-1`} style={{ left: f.tabLeft }}>
-              {f.label}
-            </span>
-          </Link>
-        ))}
-
-        <div
-          className="ch-folder top-[calc(48svh+180px)] bg-mustard text-coal md:top-[calc(51%+192px)]"
-          style={{ "--i": 3 } as CSSProperties}
-        >
-          <span className="ch-folder__tab bg-mustard text-coal" style={{ left: "40%" }}>
-            {dict.grid.all}
-          </span>
-          <div className="p-4 md:p-8">
-            <a
-              href="#objects"
-              className="wordmark inline-grid h-14 w-full place-items-center bg-coal px-6 text-xl text-cream transition-colors hover:bg-cream hover:text-coal md:w-auto"
-            >
-              {fill(t.seeAll, { n: products.length })}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. One object on a plate */}
-      <Plate
-        product={featured}
-        id="catalog-featured"
-        fieldClass="bg-cream text-coal"
-        plateClass="bg-red"
-        objectColor="#f1e8d4"
-        tabs={collections.map((c) => ({
-          label: sectionText(dict, c.slug).name,
-          href: `/collections/${c.slug}`,
-          active: c.slug === featured.collection,
-        }))}
-        description={t.featuredText}
-        secondary={{ href: `/shop/${featured.slug}`, label: t.details, className: "bg-[#e3d8c0] text-coal hover:bg-coal hover:text-cream" }}
-      />
-
-      {/* 3. Every object: cards that fold into spines */}
-      <SpineDeck
-        heading={t.deckHeading}
-        cards={cards}
-        footer={
-          <p>
-            {fill(t.deckCount, { n: products.length })} {t.bySection}{" "}
-            {collections.map((c, i) => (
-              <span key={c.slug}>
-                <Link href={`/collections/${c.slug}`} className="font-semibold underline underline-offset-4 hover:text-mustard">
-                  {sectionText(dict, c.slug).name}
-                </Link>
-                {i < collections.length - 1 ? " · " : ""}
-              </span>
-            ))}
-          </p>
-        }
-      />
-
-      {/* 4. The idea again, inverted */}
-      <InvertedClose
-        fieldClass="bg-cream text-coal"
-        lines={[t.closeA, t.closeB]}
-        text={t.closeText}
-        href="/contact"
-        label={t.closeButton}
-      />
-    </div>
-  );
+function href(section?: string, type?: string) {
+  const q = new URLSearchParams();
+  if (section) q.set("section", section);
+  if (type) q.set("type", type);
+  const s = q.toString();
+  return `/shop${s ? `?${s}` : ""}#all`;
 }
 
+export default async function V8Shop({ searchParams }: PageProps<"/shop">) {
+  const params = await searchParams;
+  const current = typeof params.section === "string" ? getCollection(params.section) : undefined;
+  const inSection = current ? products.filter((p) => p.collection === current.slug) : products;
+  const types = productTypes.filter((t) => inSection.some((p) => p.type === t));
+  const type = typeof params.type === "string" && types.includes(params.type) ? params.type : undefined;
+  const shown = type ? inSection.filter((p) => p.type === type) : inSection;
+  const prices = products.map((p) => p.price);
+  const hero = getProduct("ripple-coffee-table")!;
+
+  return (
+    <>
+      <PageOpener
+        full
+        caption={[`${products.length} objects`, "printed to order"]}
+        title="The catalog"
+        lead="Furniture and objects drawn in-house and printed next door at RAW Idea. Layer lines included."
+        actions={[
+          { href: "#all", label: "Browse everything" },
+          { href: "/misprints", label: "See the misprints" },
+        ]}
+        corner={[`From ${formatPrice(Math.min(...prices))}`, `to ${formatPrice(Math.max(...prices))}`]}
+        visual={<ProductPhoto file={hero.images[0]} alt={hero.name} sizes="100vw" priority className="object-[70%_50%]" />}
+      />
+
+      {/* The sections, as the STANQ category strip */}
+      <Band>
+        <ul className="grid divide-y divide-[#2a2a2a] md:grid-cols-3 md:divide-x md:divide-y-0">
+          {collections.map((c) => {
+            const count = products.filter((p) => p.collection === c.slug).length;
+            const active = current?.slug === c.slug;
+            const pick = getProduct(sectionPick[c.slug])!;
+            return (
+              <li key={c.slug}>
+                <Link
+                  href={active ? href() : href(c.slug)}
+                  aria-current={active ? "true" : undefined}
+                  className="group flex items-center gap-6 px-4 py-8 transition-colors hover:bg-[#161616] md:px-8 md:py-10"
+                >
+                  <span className={`relative h-24 w-32 shrink-0 overflow-hidden md:h-28 md:w-40 ${active ? "outline outline-2 outline-offset-4 outline-[#39ff14]" : ""}`}>
+                    <ProductPhoto file={pick.images[0]} alt="" sizes="160px" className="transition-transform duration-500 group-hover:scale-110" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[20px] font-semibold md:text-[22px]">{c.name}</span>
+                    <span className="mt-1 block text-[15px] text-[#a3a3a0]">
+                      {count} objects · {c.blurb}
+                    </span>
+                  </span>
+                  <Arrow className={`h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 ${active ? "text-[#39ff14]" : ""}`} />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Band>
+
+      <section id="all" className="scroll-mt-[68px] px-4 py-20 md:px-8 md:py-28">
+        <SectionHead
+          title={type ?? current?.name ?? "Choose your object"}
+          note={current ? current.blurb : "Every piece is printed when you order it. Prices include the layer lines."}
+          link={current || type ? { href: href(), label: "Show everything" } : { href: "/misprints", label: "Misprints" }}
+        />
+
+        <nav aria-label="Filter by type" className="mb-8 flex flex-wrap gap-2">
+          {[undefined, ...types].map((t) => {
+            const active = t === type;
+            return (
+              <Link
+                key={t ?? "all"}
+                href={href(current?.slug, t)}
+                aria-current={active ? "true" : undefined}
+                className={`v8-ui inline-flex h-11 items-center px-5 text-[14px] font-bold uppercase tracking-[0.04em] transition-colors ${active ? "bg-[#111] text-[#f4f4f2]" : "bg-[#e2e2df] hover:bg-[#d6d6d2]"}`}
+              >
+                {t ?? (current ? `All ${current.name}` : "All")}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <p className="mb-4 text-[14px] text-[#5f5f5c]">{shown.length} objects</p>
+        <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 xl:grid-cols-4">
+          {shown.map((p) => (
+            <ProductCard key={p.slug} product={p} />
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

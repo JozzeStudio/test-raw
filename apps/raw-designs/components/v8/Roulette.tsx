@@ -98,7 +98,7 @@ export function Roulette() {
         ref={(el) => {
           faces.current[f] = el;
         }}
-        href={`/v8/shop/${p.slug}`}
+        href={`/shop/${p.slug}`}
         tabIndex={isFront ? 0 : -1}
         aria-hidden={isFront ? undefined : true}
         aria-label={`${p.name}, ${section} ${kindOf(p.type).toLowerCase()}, ${formatPrice(p.price)}`}

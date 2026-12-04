@@ -33,8 +33,8 @@ export default function V8Mission() {
         title="Why we print"
         lead="Furniture usually arrives flat in a box. Ours comes off a printer next door, one layer at a time, and we leave the layers on so you can see how it was made."
         actions={[
-          { href: "/v8/shop", label: "Shop the collection" },
-          { href: "/v8/process", label: "See how it's made" },
+          { href: "/shop", label: "Shop the collection" },
+          { href: "/process", label: "See how it's made" },
         ]}
         corner={["Never", "boxed"]}
         visual={

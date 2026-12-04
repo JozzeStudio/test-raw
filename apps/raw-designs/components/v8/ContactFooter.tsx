@@ -11,9 +11,9 @@ const bench = getProduct("ribbon-bench")!;
 // copyright set big, then the Ribbon Bench photo in the bottom corner beside "Get in touch", socials and a sign-up.
 // Social links and the sign-up are placeholders until the accounts and a mailing tool exist.
 const columns = [
-  { title: "Discover", links: [["Shop", "/v8/shop"], ["Misprints", "/v8/misprints"], ["Interior", "/v8/shop?section=interior#all"], ["Decoration", "/v8/shop?section=decoration#all"], ["Office", "/v8/shop?section=office#all"]] },
-  { title: "Company", links: [["About us", "/v8/about"], ["Mission", "/v8/mission"], ["Process", "/v8/process"], ["RAW Idea", getSite("raw-idea").url]] },
-  { title: "Support", links: [["Contact", "/contact"], ["FAQ", "/contact#faq"], ["Your bag", "/cart"]] },
+  { title: "Discover", links: [["Shop", "/shop"], ["Misprints", "/misprints"], ["Interior", "/shop?section=interior#all"], ["Decoration", "/shop?section=decoration#all"], ["Office", "/shop?section=office#all"]] },
+  { title: "Company", links: [["About us", "/about"], ["Mission", "/mission"], ["Process", "/process"], ["RAW Idea", getSite("raw-idea").url]] },
+  { title: "Support", links: [["Contact", "#contact"], ["Your bag", "/cart"]] },
 ];
 
 export function ContactFooter() {
@@ -52,7 +52,7 @@ export function ContactFooter() {
         {/* The Ribbon Bench, running to the bottom and left edges of the page. Its border is feathered: each edge
             fades out over its last 10%, so the photo softens into the page instead of ending on a hard line. */}
         <Link
-          href={`/v8/shop/${bench.slug}`}
+          href={`/shop/${bench.slug}`}
           aria-label={`${bench.name}, ${formatPrice(bench.price)}`}
           className="group relative -mx-4 block aspect-[16/9] self-end overflow-hidden md:col-span-4 md:-ml-8 md:mr-0"
           style={{

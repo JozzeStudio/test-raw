@@ -26,7 +26,7 @@ export default function V8Misprints() {
         lead="Sometimes a layer slips. The piece is just as strong, it just looks a little off, so it costs less."
         actions={[
           { href: "#pieces", label: "See the pieces" },
-          { href: "/v8/shop", label: "Shop the catalog" },
+          { href: "/shop", label: "Shop the catalog" },
         ]}
         corner={["Same strength", "lower price"]}
         full
@@ -38,7 +38,7 @@ export default function V8Misprints() {
         <SectionHead
           title={`Misprints (${misprints.length})`}
           note="Layer shifts, odd seams, a colour that changed its mind. Same pieces, printed a little wrong."
-          link={{ href: "/v8/shop", label: "View all products" }}
+          link={{ href: "/shop", label: "View all products" }}
         />
         <ul className="grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-4 md:gap-x-3 md:gap-y-8 xl:grid-cols-5">
           {misprints.map((m) => {

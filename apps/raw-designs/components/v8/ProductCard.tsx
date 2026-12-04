@@ -7,7 +7,7 @@ import { ProductPhoto } from "./ProductPhoto";
 export function ProductCard({ product: p }: { product: Product }) {
   return (
     <li className="flex flex-col bg-[#f7f7f5]">
-      <Link href={`/v8/shop/${p.slug}`} className="group flex flex-1 flex-col">
+      <Link href={`/shop/${p.slug}`} className="group flex flex-1 flex-col">
         <span className="relative block aspect-[4/3] overflow-hidden bg-[#1a1a1a]">
           <ProductPhoto file={p.images[0]} alt={p.name} className="transition-transform duration-500 group-hover:scale-[1.05]" />
         </span>

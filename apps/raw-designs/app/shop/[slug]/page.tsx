@@ -1,171 +1,92 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
-import { InvertedClose } from "@/components/chapters/InvertedClose";
-import { LayeredObject } from "@/components/chapters/LayeredObject";
-import { Plate } from "@/components/chapters/Plate";
-import { Reveal } from "@/components/chapters/Reveal";
-import { look, type Slug } from "@/components/chapters/sectionLook";
+import { AddToCart } from "@/components/AddToCart";
+import { Caption, SectionHead } from "@/components/v8/parts";
+import { ProductCard } from "@/components/v8/ProductCard";
+import { ProductPhoto } from "@/components/v8/ProductPhoto";
 import { formatPrice, getCollection, getProduct, products } from "@/content/catalog";
-import { sectionText } from "@/content/i18n";
-import { getDictionary } from "@/lib/locale";
+
+// v8 product page: the photos large on the left, on the right what it is, the name, the price, the black
+// Add to bag button and the facts; then more of the same type (or section). Facts marked TBD are placeholders.
 
 export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+  return products.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/shop/[slug]">): Promise<Metadata> {
-  const { slug } = await props.params;
-  const product = getProduct(slug);
-  return product ? { title: product.name, description: product.blurb } : {};
+export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  return { title: getProduct(slug)?.name ?? "Not found" };
 }
 
-// Product page (v7 colour chapters): the object on a plate as the first screen → a closer look with
-// callouts and the specs → the rest of its section as banded rows → the idea again, inverted.
-// Labels are English only for now, like the old product page.
+export default async function V8Product({ params }: PageProps<"/shop/[slug]">) {
+  const { slug } = await params;
+  const p = getProduct(slug);
+  if (!p) notFound();
+  const section = getCollection(p.collection);
+  const sameType = products.filter((o) => o.type === p.type && o.slug !== p.slug);
+  const more = (sameType.length >= 2 ? sameType : products.filter((o) => o.collection === p.collection && o.slug !== p.slug)).slice(0, 4);
 
-const step = (i: number) => ({ "--i": i }) as CSSProperties;
-
-export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
-  const { slug } = await props.params;
-  const product = getProduct(slug);
-  if (!product) notFound();
-
-  const { dict } = await getDictionary();
-  const collection = getCollection(product.collection)!;
-  const s = collection.slug as Slug;
-  const l = look[s];
-  const sectionName = sectionText(dict, collection.slug).name;
-  const siblings = products.filter((p) => p.collection === collection.slug);
-  const others = products.filter((p) => p.slug !== product.slug).slice(0, 4);
-  const specs = [
-    ["Object", product.code],
-    ["Material", product.material],
-    ["Size", product.dimensions],
-    ["Print time", product.printTime],
+  const facts = [
+    ["Section", section?.name ?? ""],
+    ["Type", p.type],
+    ["Material", p.material],
+    ["Size", p.dimensions],
+    ["Printed at", "RAW Idea, next door"],
+    ["Lead time", "1–2 weeks"],
   ];
 
   return (
-    <div className="chapters">
-      <Reveal />
-
-      {/* 1. The object on a plate */}
-      <Plate
-        heading="h1"
-        product={product}
-        id={`${product.slug}-hero`}
-        fieldClass={l.plate.field}
-        plateClass={l.plate.plate}
-        objectColor={l.plate.object}
-        tabs={siblings.slice(0, 4).map((p) => ({ label: p.name, href: `/shop/${p.slug}`, active: p.slug === product.slug }))}
-        description={product.blurb}
-        secondary={{ href: `/collections/${collection.slug}`, label: `Back to ${sectionName}`, className: l.plate.tone }}
-      />
-
-      {/* 2. A closer look: the drawing with callouts beside the specs */}
-      <section className="grid gap-10 bg-coal px-4 py-24 text-cream md:grid-cols-12 md:gap-6 md:px-6 md:py-32">
-        <div className="md:col-span-6">
-          <h2 data-reveal className="wordmark text-[9vw] md:text-[clamp(36px,4vw,60px)]">
-            Look closer
-          </h2>
-          <div data-reveal style={step(1)} className="relative mt-10 aspect-square bg-[#2a1f1b]">
-            <LayeredObject kind={product.kind} id={`${product.slug}-closer`} color={l.colour} className="absolute inset-[12%]" />
-            {product.callouts.map((c, i) => (
-              <span
-                key={c.label}
-                aria-hidden
-                className="absolute grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-mustard text-[16px] font-bold text-coal"
-                style={{ left: `${c.x}%`, top: `${c.y}%` }}
-              >
-                {i + 1}
-              </span>
-            ))}
-          </div>
-          <ol data-reveal style={step(2)} className="mt-6 space-y-2 text-[17px]">
-            {product.callouts.map((c, i) => (
-              <li key={c.label} className="flex items-center gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-mustard text-[15px] font-bold text-coal">{i + 1}</span>
-                {c.label}
-              </li>
-            ))}
-          </ol>
+    <>
+      <section className="grid md:grid-cols-12">
+        {/* Photos: the first one fills the screen height, any others follow */}
+        <div className="grid gap-1 md:col-span-7">
+          {p.images.map((file, i) => (
+            <div key={file} className={`relative overflow-hidden bg-[#1a1a1a] ${i === 0 ? "aspect-[4/3] md:aspect-auto md:h-[calc(100svh-101px)] md:min-h-[560px]" : "aspect-[16/9]"}`}>
+              <ProductPhoto file={file} alt={i === 0 ? p.name : `${p.name}, another view`} sizes="(min-width: 768px) 58vw, 100vw" priority={i === 0} />
+            </div>
+          ))}
         </div>
 
-        <div className="md:col-span-5 md:col-start-8 md:pt-[calc(clamp(36px,4vw,60px)+40px)]">
-          <p data-reveal className="max-w-[40ch] text-[20px] leading-relaxed">
-            The layers aren&apos;t a flaw to sand away. They show how it was made, and every piece is printed when you order it.
-          </p>
-          <dl data-reveal style={step(1)} className="mt-10 border-t-2 border-cream">
-            {specs.map(([term, value]) => (
-              <div key={term} className="grid grid-cols-[9rem_1fr] border-b border-cream/30 py-3 text-[17px]">
-                <dt>{term}</dt>
-                <dd className="font-semibold">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <h3 data-reveal className="mt-10 text-[17px] font-semibold">
-            Built from
-          </h3>
-          <ul data-reveal className="mt-3 grid grid-cols-2 gap-2">
-            {product.parts.map((part) => (
-              <li key={part} className="bg-[#2a1f1b] px-4 py-3 text-[17px]">
-                {part}
-              </li>
+        <div className="px-4 py-10 md:col-span-5 md:px-12 md:py-14">
+          <div className="md:sticky md:top-[102px]">
+            <Link href={`/shop?section=${p.collection}#all`} className="text-[14px] underline-offset-4 hover:underline">
+              ← {section?.name}
+            </Link>
+            <Caption lines={[p.type, p.code]} className="mt-8 text-[#5f5f5c]" />
+            <h1 className="v8-display mt-6 text-[clamp(32px,9vw,44px)] md:text-[clamp(36px,3.4vw,60px)]">{p.name}</h1>
+            <p className="mt-5 max-w-[38ch] text-[18px] leading-snug text-[#3a3a3a] md:text-[20px]">{p.blurb}</p>
+            <p className="mt-8 text-[28px] font-semibold tabular-nums md:text-[32px]">{formatPrice(p.price)}</p>
+            <div className="mt-6 max-w-[420px]">
+              <AddToCart slug={p.slug} className="v8-ui bg-[#111] text-[15px] font-bold uppercase tracking-[0.04em] text-[#f4f4f2] hover:bg-[#39ff14] hover:text-black" />
+            </div>
+            <p className="mt-4 text-[14px] text-[#5f5f5c]">Printed when you order it. Layer lines included.</p>
+
+            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-[#d9d9d5] pt-8">
+              {facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-[14px] text-[#5f5f5c]">{label}</dt>
+                  <dd className="mt-1 text-[17px] font-semibold">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {more.length > 0 && (
+        <section className="px-4 py-20 md:px-8 md:py-28">
+          <SectionHead
+            title={sameType.length >= 2 ? `More ${p.type.toLowerCase()}` : `More ${section?.name.toLowerCase()}`}
+            link={{ href: "/shop#all", label: "View all products" }}
+          />
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+            {more.map((o) => (
+              <ProductCard key={o.slug} product={o} />
             ))}
           </ul>
-          <p data-reveal className="mt-10 text-[16px]">{product.story}</p>
-        </div>
-      </section>
-
-      {/* 3. More objects, as banded rows */}
-      <section className="bg-cream px-4 py-24 text-coal md:px-6 md:py-32">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 data-reveal className="wordmark text-[9vw] leading-[1.02] md:text-[clamp(36px,4vw,60px)]">
-            More from the catalog
-          </h2>
-          <Link
-            href="/shop"
-            className="wordmark grid h-14 place-items-center bg-coal px-8 text-xl text-cream transition-colors hover:bg-mustard hover:text-coal"
-          >
-            {dict.sectionPage.shopAll}
-          </Link>
-        </div>
-        <ul className="mt-12 space-y-1">
-          {others.map((p, i) => {
-            const pl = look[p.collection as Slug];
-            return (
-              <li key={p.slug} data-reveal style={step(i)}>
-                <Link
-                  href={`/shop/${p.slug}`}
-                  className={`grid grid-cols-[1fr_auto] items-center gap-4 px-4 py-4 transition-colors hover:bg-mustard md:min-h-[76px] md:grid-cols-[120px_1fr_auto] md:px-5 md:py-2 ${i % 2 ? "bg-[#e1d5bb]" : "bg-[#e9dfc8]"}`}
-                >
-                  <span className="order-2 text-[20px] font-semibold tabular-nums md:order-none">{formatPrice(p.price)}</span>
-                  <span className="order-1 md:order-none">
-                    <span className="block text-[18px] font-semibold">{p.name}</span>
-                    <span className="block text-[16px]">{p.blurb}</span>
-                  </span>
-                  <span className="order-3 col-span-2 flex items-center gap-3 md:order-none md:col-span-1 md:justify-end">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-cream">
-                      <LayeredObject kind={p.kind} id={`more-${p.slug}`} color={pl.colour} className="w-8" />
-                    </span>
-                    <span className="text-[15px] font-semibold underline underline-offset-4">{dict.sectionPage.view}</span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      {/* 4. The idea again, inverted */}
-      <InvertedClose
-        fieldClass="bg-coal text-cream"
-        lines={[dict.sectionPage.closeA, dict.sectionPage.closeB]}
-        text={dict.sectionPage.closeText}
-        href="/contact"
-        label={dict.sectionPage.closeButton}
-      />
-    </div>
+        </section>
+      )}
+    </>
   );
 }

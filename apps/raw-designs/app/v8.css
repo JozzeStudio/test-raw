@@ -1,6 +1,6 @@
 /*
-  v8 preview: product-centric tech. Light grey ground, wide black Opbouw type, one neon green accent.
-  Story: the idea is human, the machine prints it. Scoped to .v8; the live site is still v7.
+  RAW Designs: product-centric tech. Light grey ground, wide black Opbouw type, one neon green accent.
+  Story: the idea is human, the machine prints it. Everything is scoped to .v8 (set in app/layout.tsx).
 */
 
 .v8 {
@@ -21,11 +21,7 @@
   font-stretch: 100%;
 }
 
-/* While the preview is open: hide the v7 header (the preview has its own) and turn the shared park bar
-   and footer to the v8 colours. Removed when v8 replaces the live layout. */
-body:has(.v8) .v7-site-header {
-  display: none;
-}
+/* The shared park bar and footer take the v8 colours. */
 body:has(.v8) {
   /* the RAW World menu panel (and the footer) take these colours */
   --raw-park-bg: #0b0b0b;
@@ -234,7 +230,82 @@ body:has(.v8) {
   }
 }
 
-/* ---------- About: the how-it's-made accordion (mechanics in chapters.css) in the v8 type ---------- */
+/* ---------- About: the how-it's-made accordion (radio inputs + :has, no script needed) ---------- */
+
+.ch-acc {
+  display: flex;
+  height: 520px;
+}
+.ch-acc__panel {
+  position: relative;
+  flex: 0 0 72px;
+  overflow: hidden;
+  transition: flex-basis 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ch-acc__panel input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.ch-acc__panel:has(input:checked) {
+  flex: 1 1 auto;
+}
+.ch-acc__sliver {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 22px;
+}
+.ch-acc__sliver span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.ch-acc__panel:has(input:checked) .ch-acc__sliver {
+  display: none;
+}
+.ch-acc__body {
+  display: none;
+  height: 100%;
+  min-width: 560px;
+}
+.ch-acc__panel:has(input:checked) .ch-acc__body {
+  display: grid;
+}
+@media (max-width: 767px) {
+  .ch-acc {
+    flex-direction: column;
+    height: auto;
+  }
+  .ch-acc__panel {
+    flex: 0 0 auto;
+    min-height: 64px;
+  }
+  .ch-acc__sliver {
+    position: static;
+    min-height: 64px;
+    align-items: center;
+    padding: 0 20px;
+  }
+  .ch-acc__sliver span {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .ch-acc__body {
+    min-width: 0;
+  }
+}
+
+/* Highlighted words in running text */
+.ch-mark {
+  padding: 0 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The accordion in the v8 type */
 
 .v8-acc .ch-acc__sliver span {
   font-family: var(--v8-display-font), var(--v8-body-font), sans-serif;
@@ -243,4 +314,5 @@ body:has(.v8) {
 }
 .v8-acc .ch-acc__panel:has(input:focus-visible) {
   outline: 3px solid var(--v8-neon);
+  outline-offset: -3px;
 }

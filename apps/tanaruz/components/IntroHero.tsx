@@ -15,7 +15,7 @@ import type { Dictionary } from "@/content/i18n";
   3. The first page arrives under the water.                                4.6 s
   The strips are cut from public/media/logo/tanaruz logo.png into media/logo/strips/ (white on
   transparent, drawn as masks in the text colour).
-  The photo (hero-rivier.jpg) is our hull, cut from hf_20261201_….png (trailer hidden under the water,
+  The photo (hero-rivier.webp) is our hull, cut from hf_20261201_….png (trailer hidden under the water,
   re-angled as if seen from low at the waterline), set into hero-overunder.jpg. The
   haze, water and light spots around it still come from that stand-in (another brand's shot from the
   inspiration board): replace with our own over-under photo of the RIVIER before going live.

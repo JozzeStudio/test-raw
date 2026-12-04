@@ -12,13 +12,13 @@ import { LOCALE_COOKIE, locales, type Locale } from "@/content/i18n";
 // shared park bar, turned black in v8.css; here, plain links left, the logo centred, small icon + text links
 // right ("Bag (0)") and the shared RAW World menu in the corner. Shop opens a small panel with Catalog and Misprints; the current page is underlined.
 const shopLinks = [
-  { href: "/v8/shop", label: "Catalog" },
-  { href: "/v8/misprints", label: "Misprints" },
+  { href: "/shop", label: "Catalog" },
+  { href: "/misprints", label: "Misprints" },
 ];
 const links = [
-  { href: "/v8/process", label: "Process" },
-  { href: "/v8/mission", label: "Mission" },
-  { href: "/v8/about", label: "About us" },
+  { href: "/process", label: "Process" },
+  { href: "/mission", label: "Mission" },
+  { href: "/about", label: "About us" },
 ];
 
 function Chevron({ open }: { open: boolean }) {
@@ -146,7 +146,7 @@ export function V8Header({ locale }: { locale: Locale }) {
         </nav>
 
         {/* Centre: the logo */}
-        <Link href="/v8" aria-label="RAW Designs, home" className="justify-self-center">
+        <Link href="/" aria-label="RAW Designs, home" className="justify-self-center">
           <Image src="/media/v8/raw-designs-logo.webp" alt="RAW Designs" width={1977} height={637} className="h-9 w-auto md:h-11" priority />
         </Link>
 

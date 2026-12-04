@@ -22,7 +22,7 @@ const cells: Cell[] = [
   { kind: "note", text: "Printed to order. Nothing waits in a box.", area: "1 / 6 / 2 / 7" },
   { kind: "product", slug: "flame-chair", big: true, area: "2 / 1 / 4 / 3" },
   { kind: "product", slug: "stub-stool", area: "2 / 5 / 3 / 6" },
-  { kind: "note", text: `Shop all ${products.length} →`, area: "2 / 6 / 3 / 7", className: "bg-[#39ff14] text-black", href: "/v8/shop" },
+  { kind: "note", text: `Shop all ${products.length} →`, area: "2 / 6 / 3 / 7", className: "bg-[#39ff14] text-black", href: "/shop" },
   { kind: "product", slug: "hook-side-table", area: "3 / 3 / 4 / 4" },
   { kind: "note", text: "rPETG and PLA, layer lines on purpose.", area: "3 / 4 / 4 / 5" },
   { kind: "product", slug: "loop-lounger", big: true, area: "3 / 5 / 5 / 7" },
@@ -40,7 +40,7 @@ const bigSizes = "(min-width: 768px) max(56vw + 22px, 720px), 165vw";
 function ProductBox({ product, big }: { product: Product; big?: boolean }) {
   return (
     <Link
-      href={`/v8/shop/${product.slug}`}
+      href={`/shop/${product.slug}`}
       className="v8-tile relative flex h-full flex-col justify-end overflow-hidden rounded-[8px] bg-[#1a1a1a] p-4 text-[#f4f4f2] outline-none md:p-5"
       onFocus={(e) => e.currentTarget.style.setProperty("--lift", "1")}
       onBlur={(e) => e.currentTarget.style.setProperty("--lift", "0")}

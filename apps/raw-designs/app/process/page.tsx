@@ -62,8 +62,8 @@ export default function V8Process() {
         }
         lead="Every piece starts as a sketch at RAW Designs and leaves RAW Idea's printers one layer at a time."
         actions={[
-          { href: "/v8/shop", label: "Shop the collection" },
-          { href: "/v8/mission", label: "Why we print" },
+          { href: "/shop", label: "Shop the collection" },
+          { href: "/mission", label: "Why we print" },
         ]}
         corner={["Three steps", "one object"]}
         visual={
@@ -108,8 +108,8 @@ export default function V8Process() {
             can see how it was made.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <ButtonLink href="/v8/shop">Pick your object</ButtonLink>
-            <TextLink href="/v8/misprints">When a layer slips</TextLink>
+            <ButtonLink href="/shop">Pick your object</ButtonLink>
+            <TextLink href="/misprints">When a layer slips</TextLink>
           </div>
         </div>
         <div className="relative min-h-[420px] overflow-hidden bg-[#3c3c3c] md:min-h-[640px]">

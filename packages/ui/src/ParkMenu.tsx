@@ -3,9 +3,6 @@
 import { useEffect, useRef } from "react";
 import { sites, type SiteId } from "./sites";
 
-// Set only when an app is built under a sub-path (the GitHub Pages preview); empty everywhere else.
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 type ParkMenuProps = {
   current: SiteId;
   className?: string;
@@ -64,7 +61,7 @@ export function ParkMenu({ current, className = "" }: ParkMenuProps) {
         <ul>
           {sites.map((site) => {
             const here = site.id === current;
-            const mask = `url(${base}/media/park/${site.id}-mask.png) center / contain no-repeat`;
+            const mask = `url(/media/park/${site.id}-mask.png) center / contain no-repeat`;
             return (
               <li key={site.id}>
                 <a
@@ -77,7 +74,7 @@ export function ParkMenu({ current, className = "" }: ParkMenuProps) {
                   <span className="relative grid h-14 w-28 shrink-0 place-items-center rounded-lg bg-(--raw-park-fg) transition-colors duration-300 group-hover/world:bg-transparent group-focus-visible/world:bg-transparent">
                     {/* eslint-disable-next-line @next/next/no-img-element -- a shared component; each app serves its own copy */}
                     <img
-                      src={`${base}/media/park/${site.id}.png`}
+                      src={`/media/park/${site.id}.png`}
                       alt=""
                       className="max-h-10 max-w-24 object-contain transition-opacity duration-300 group-hover/world:opacity-0 group-focus-visible/world:opacity-0"
                     />

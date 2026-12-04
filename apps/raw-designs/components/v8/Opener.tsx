@@ -26,8 +26,8 @@ export function V8Opener() {
 
       <div className="absolute inset-x-4 bottom-[22px] z-30 flex flex-col items-start gap-4 md:inset-x-12 md:bottom-[28px] md:flex-row md:items-end md:justify-between">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-          <ButtonLink href="/v8/shop">Shop the collection</ButtonLink>
-          <TextLink href="/v8/process">See how it&apos;s made</TextLink>
+          <ButtonLink href="/shop">Shop the collection</ButtonLink>
+          <TextLink href="/process">See how it&apos;s made</TextLink>
         </div>
         <Caption lines={["Printed by", "machines"]} className="hidden text-[#111] md:block" />
       </div>
