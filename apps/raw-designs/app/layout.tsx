@@ -27,7 +27,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 export const metadata: Metadata = {
   title: {
-    default: "RAW Designs | Design that doesn't fit in a box",
+    default: "RAW Designs | 3D-printed furniture and decor",
     template: "%s | RAW Designs",
   },
   description:

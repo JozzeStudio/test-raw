@@ -45,7 +45,7 @@ Ask whether all three sites need it. If only one does, it stays in that app.
 - Apps consume shared packages through `transpilePackages: ["@raw/ui"]` in `next.config.ts`.
 - Tailwind must scan shared package source. Each app's `app/globals.css` has `@source "../../../packages/ui";` (the path is relative to the CSS file).
 - Brand tokens live as CSS variables in each app's `:root` and are mapped to Tailwind colours with `@theme inline` (`bg-bg`, `text-fg`, `text-muted`, `border-line`, `bg-accent`...).
-- Cross-site URLs come from `NEXT_PUBLIC_RAW_IDEA_URL`, `NEXT_PUBLIC_TANARUZ_URL` and `NEXT_PUBLIC_RAW_DESIGNS_URL`, which default to localhost ports. Set all three in every deployment.
+- Cross-site URLs come from `NEXT_PUBLIC_RAW_IDEA_URL`, `NEXT_PUBLIC_TANARUZ_URL` and `NEXT_PUBLIC_RAW_DESIGNS_URL`, which default to the live addresses (testing-raw.nl, tanaruz.testing-raw.nl, design.testing-raw.nl). For local work across all three sites, point them at localhost:3000/3001/3002 in `.env.local`.
 - Run one app from the root: `npm run dev:idea`, `npm run dev:tanaruz`, `npm run dev:designs` (or `npm run dev -w apps/<name>`).
 - `npm run build` and `npm run lint` run across all workspaces.
 - Each app deploys as its own project, with its root directory set to `apps/<name>`.
