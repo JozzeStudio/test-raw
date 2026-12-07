@@ -6,6 +6,7 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { QuoteProvider } from "@/context/quote";
+import { PrototypeLabel } from "@raw/ui";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -47,6 +48,7 @@ export default function RootLayout({
           <RevealObserver />
           <CursorBall />
         </QuoteProvider>
+        <PrototypeLabel />
       </body>
     </html>
   );

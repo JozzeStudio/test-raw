@@ -5,6 +5,7 @@ import { CompassCursor } from "@/components/CompassCursor";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getDictionary } from "@/lib/locale";
+import { PrototypeLabel } from "@raw/ui";
 import "./globals.css";
 
 // Waterlijn: the Tanaruz display face (from public/media/fonts/Waterlijn-v2.4.zip). Display only;
@@ -41,6 +42,7 @@ export default async function RootLayout({
         <main>{children}</main>
         <SiteFooter dict={dict} />
         <CompassCursor />
+        <PrototypeLabel />
       </body>
     </html>
   );

@@ -6,6 +6,7 @@ import { V8Cursor } from "@/components/v8/Cursor";
 import { V8Header } from "@/components/v8/Header";
 import { CartProvider } from "@/context/CartContext";
 import { getLocale } from "@/lib/locale";
+import { PrototypeLabel } from "@raw/ui";
 import "./globals.css";
 import "./v8.css";
 
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <V8Cursor />
           </div>
         </CartProvider>
+        <PrototypeLabel />
       </body>
     </html>
   );
